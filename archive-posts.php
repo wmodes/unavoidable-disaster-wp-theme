@@ -27,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
 
 			<div class="archive-excerpt">
 
-				<?php echo apply_filters('the_excerpt', get_post_field('post_excerpt', $post_id)); ?>
+				<?php echo apply_filters('the_excerpt', get_post_field('post_excerpt', get_the_ID())); ?>
 
 			</div><!-- .archive-excerpt -->
 

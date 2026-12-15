@@ -1,3 +1,29 @@
+# Changelog: Unavoidable Disaster theme
+
+Changes to this theme as deployed at <https://unavoidabledisaster.com>.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+UnderStrap's own upstream changelog follows below.
+
+## [Unreleased]
+
+### Fixed
+- Synced fixes that had been made directly on the server in 2026 (live is the source of these):
+  - `archive-posts.php`: excerpt used an undefined `$post_id`; now `get_the_ID()` (PHP 8).
+  - `loop-templates/content-thing.php`: initialise `$add_data` before appending (PHP 8).
+  - `functions.php`: myCRED link attributes read with `getNamedItem()` and joined with `.=` (PHP 8).
+  - `functions.php`: define `window.$ = window.jQuery` right after jQuery loads; theme scripts and
+    custom snippets rely on `$`.
+  - `css/site.css`: playable-cover frames in Elementor Image widgets render at full width again
+    (`.fullpage.elementor-widget-image img`); Elementor 3+ dropped the `.elementor-image` wrapper the
+    old selector relied on. Fixes the October 2020 (Asteroids) and December 2020 (Photopia) covers.
+
+### Notes
+- The live theme loads `css/site.css`; the `site.css` in the theme root is an old unused copy.
+
+---
+
+# UnderStrap upstream changelog
+
           - ** Release 0.9.4 June 30th 2019 **
           - ** Release 0.9.3 May 8th 2019 **
           - hotfix release

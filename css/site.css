@@ -1103,7 +1103,9 @@ body.single-thing .thing-content {
 }
 
 .fullpage .content img,
-.fullpage .elementor-image img {
+.fullpage .elementor-image img,
+/* Elementor 3+ dropped the .elementor-image wrapper; the widget itself now carries .elementor-widget-image */
+.fullpage.elementor-widget-image img {
     width:          1195px !important;
 }
 

@@ -1,3 +1,16 @@
+# Unavoidable Disaster WordPress theme
+
+The theme for [Unavoidable Disaster](https://unavoidabledisaster.com), built on
+[UnderStrap](https://github.com/understrap/understrap) by Holger Koenemann (GPL 2; see `LICENSE.md`).
+The site-specific work lives mostly in `functions.php`, `css/site.css`, `js/site.js`, and the
+`loop-templates/` and `page-templates/` folders. Changes are logged at the top of `CHANGELOG.md`.
+
+Playable covers embed pieces from the [modes.io interactive shelf](https://github.com/wmodes/interactive)
+in an iframe (`.activescreen`) under a cover-frame image (`.clickthru.fullpage`); see the
+"Active screens" comment in `css/site.css`.
+
+---
+
 [![Build Status](https://api.travis-ci.org/understrap/understrap.svg?branch=master)](https://travis-ci.org/understrap/understrap)
 [![Wordpress Theme Version](https://img.shields.io/wordpress/theme/v/understrap.svg)](https://wordpress.org/themes/understrap) 
 [![Wordpress Theme Active Installs](https://img.shields.io/wordpress/theme/installs/understrap.svg)](https://wordpress.org/themes/understrap/) 

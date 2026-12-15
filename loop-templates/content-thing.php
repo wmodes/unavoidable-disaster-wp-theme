@@ -28,6 +28,7 @@ defined( 'ABSPATH' ) || exit;
 		if ( $has_comments ) $add_classes .= "comments ";
 	?>
 	<?php
+		$add_data = "";
 		$add_data .= "data-comments=" . get_comments_number() . " ";
 		if (function_exists('wp_ulike_get_post_likes')):
 			$add_data .= "data-likes=" . wp_ulike_get_post_likes(get_the_ID()) . " ";

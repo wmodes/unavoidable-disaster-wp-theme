@@ -28,3 +28,6 @@ Thumbs.db
 .idea/
 .remote-sync.json
 sftp-config.json
+
+# Local notes, never committed
+CLAUDE.md

@@ -62,6 +62,10 @@ function theme_enqueue_styles() {
     $js_file = '/js/site.js';
     wp_enqueue_script( 'site-specific-scripts', get_theme_file_uri($js_file),
         array('jquery'), filemtime(get_theme_file_path($js_file)) );
+    // WordPress loads jQuery in noConflict mode, so "$" is undefined. The theme's own
+    // scripts, the Simple Custom CSS and JS snippets and others all rely on "$", so
+    // define it right after jQuery loads. This lives in the theme so no plugin is needed.
+    wp_add_inline_script( 'jquery', 'window.$ = window.jQuery;' );
     // wp_enqueue_script( 'site-specific-scripts',
     //     get_stylesheet_directory_uri() . '/js/site.js',
     //     array('jquery'), $the_theme->get( 'Version' ) );
@@ -719,10 +723,10 @@ function convert_links_to_mycred($html) {
 			// compile string we'll use to construct the shortcode
 			$attr_str = '';
 			foreach ($mycred_attrs as $mattr) {
-				$attr = $link->attributes->$mattr;
+				$attr = $link->attributes->getNamedItem($mattr);
 				if ($link->hasAttribute($mattr)) {
 					$new_attr_str = $attr->nodeName . '=' . $attr->nodeValue . ' ';
-					$attr_str += $new_attr_str;
+					$attr_str .= $new_attr_str;
 				}
 			}
 			echo "<!--attr_str" . $attr_str . "-->";
