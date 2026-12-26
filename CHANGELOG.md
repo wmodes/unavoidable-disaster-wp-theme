@@ -7,6 +7,8 @@ UnderStrap's own upstream changelog follows below.
 ## [Unreleased]
 
 ### Fixed
+- `functions.php`: Ajaxify Comments' admin "menu helper" script is loaded only when the admin bar shows. Ultimate
+  Member hides the bar here on purpose, so for logged-in admins the script threw a JavaScript error on every page.
 - Synced fixes that had been made directly on the server in 2026 (live is the source of these):
   - `archive-posts.php`: excerpt used an undefined `$post_id`; now `get_the_ID()` (PHP 8).
   - `loop-templates/content-thing.php`: initialise `$add_data` before appending (PHP 8).

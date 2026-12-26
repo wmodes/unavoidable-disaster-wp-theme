@@ -759,3 +759,16 @@ function my_comments_open( $open, $post_id ) {
       $open = true;
   return $open;
 }
+
+/**
+ * Ajaxify Comments adds a "menu helper" script for admins that attaches to the admin bar.
+ * Ultimate Member hides the admin bar on this site (on purpose), so the script finds nothing and
+ * throws a JavaScript error. Load it only when the admin bar is actually showing; the bar stays hidden.
+ */
+function ud_skip_wpac_menu_helper_without_admin_bar() {
+	if ( ! is_admin_bar_showing() ) {
+		wp_dequeue_script( 'wpac-menu-helper-js' );
+		wp_dequeue_style( 'wpac-menu-helper-css' );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'ud_skip_wpac_menu_helper_without_admin_bar', 100 );
