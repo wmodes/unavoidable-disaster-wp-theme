@@ -17,6 +17,9 @@ UnderStrap's own upstream changelog follows below.
     (`.fullpage.elementor-widget-image img`); Elementor 3+ dropped the `.elementor-image` wrapper the
     old selector relied on. Fixes the October 2020 (Asteroids) and December 2020 (Photopia) covers.
 
+### Added
+- README: how to deploy (the live folder is a git checkout of this repo since 2026-12-25).
+
 ### Notes
 - The live theme loads `css/site.css`; the `site.css` in the theme root is an old unused copy.
 

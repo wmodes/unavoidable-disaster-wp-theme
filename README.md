@@ -9,6 +9,19 @@ Playable covers embed pieces from the [modes.io interactive shelf](https://githu
 in an iframe (`.activescreen`) under a cover-frame image (`.clickthru.fullpage`); see the
 "Active screens" comment in `css/site.css`.
 
+## Deploy
+
+The live theme folder on web1 (`wp-content/themes/unavoidable-disaster`) is a git checkout of this repo,
+tracking `master` over https. Commit and push here, then run, from Wes's Mac:
+
+```sh
+node ~/dev/servers/web1-site-checks/bin/deploy-theme.mjs unavoidabledisaster.com
+```
+
+It syntax-checks the changed PHP and JS files, checks the site before and after, and resets to the commit that
+was live if anything changed that should not have. Never edit the theme on the server: the next deploy refuses
+to run over edits that are not in git.
+
 ---
 
 [![Build Status](https://api.travis-ci.org/understrap/understrap.svg?branch=master)](https://travis-ci.org/understrap/understrap)
